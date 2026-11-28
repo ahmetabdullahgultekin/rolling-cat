@@ -35,26 +35,24 @@ dependency. The simplicity is the product statement.
 | `sitemap.xml`, `robots.txt` | Crawl directives | **yes** |
 | `og-image.png` | 1200×630 social card | **yes** |
 | `humans.txt`, `security.txt`, `.well-known/security.txt` | Credits + RFC 9116 | **yes** |
-| `deploy.sh` | Manual rsync deploy | no (excluded) |
-| `.github/workflows/deploy.yml` | Best-effort Actions deploy | no (excluded) |
+| `.github/workflows/deploy-hetzner.yml` | Automatic deploy | no (excluded) |
 | `README.md`, `CLAUDE.md`, `ROADMAP.md`, `TODO.md` | Project docs | **no** (excluded) |
 | `docs/` | Review / planning docs | **no** (excluded) |
 
 ## Deploy mechanism
 
-- **Reliable path: `./deploy.sh`** — rsync over SSH port 65002 to
-  `~/domains/rollingcatsoftware.com/public_html/` with `--delete`. Run it from a
-  host that can reach Hostinger (`46.202.158.52:65002`) and has the SSH key
-  (e.g. the project server).
-- **Best-effort: `.github/workflows/deploy.yml`** on push to `master`. The
-  GitHub-hosted runner **often cannot reach Hostinger**, so treat Actions as a
-  convenience that may not land. There is **no reliable auto-deploy** — merging
-  does not guarantee a live deploy; run `./deploy.sh` manually.
-- **Deploy excludes** (kept out of the live bundle, in BOTH `deploy.sh` and
-  `deploy.yml`): `.git`, `.github`, `deploy.sh`, `.claude`, `docs`, `CLAUDE.md`,
-  `README.md`, `ROADMAP.md`, `TODO.md`. So docs you add under `docs/` (or any of
-  the listed markdown files) **never ship** — good. If you add a new docs file
-  at the repo root, either put it under `docs/` or add it to both exclude lists.
+- **Primary path: `.github/workflows/deploy-hetzner.yml`** on push to `master`.
+  It connects to the production server with the `VPS_HOST`, `VPS_USER` and
+  `VPS_SSH_KEY` secrets, pulls the latest code and rebuilds the container.
+- **Fallback:** if the runner cannot reach the server, run the same steps from
+  a host with SSH access: `git pull origin master` and
+  `docker compose -f docker-compose.prod.yml up -d --build`.
+- **What ships:** the Docker image copies the repository and removes
+  `Dockerfile`, `nginx.conf`, `docker-compose.prod.yml`, `.dockerignore`,
+  `deploy.sh`, `CLAUDE.md`, `README.md`, `ROADMAP.md`, `TODO.md`, `LICENSE`,
+  `docs`, `.github`, `.gitignore` and `.htaccess` before serving. Planning docs
+  never reach the live site; keep new root-level docs out of the image by
+  adding them to that removal list.
 
 ## `.htaccess` quoting gotcha (IMPORTANT)
 

@@ -6,9 +6,9 @@ name: Deploy to Hetzner
 # pulls the latest code, and (re)builds the container.
 #
 # Required repo/org secrets (copy from the FIVUCSAS repo, where they already exist):
-#   VPS_HOST     = 116.203.222.213
-#   VPS_USER     = deploy
-#   VPS_SSH_KEY  = private key authorised for deploy@the box
+#   VPS_HOST     = production host name or address
+#   VPS_USER     = deploy user
+#   VPS_SSH_KEY  = private key authorised for the deploy user
 
 on:
   push:

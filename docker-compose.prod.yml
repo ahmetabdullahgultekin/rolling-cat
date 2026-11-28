@@ -1,6 +1,6 @@
-# rollingcatsoftware.com — static brand site on the Hetzner box behind Traefik.
-# Replaces Hostinger hosting (plan cancelled 2026-06). DNS apex/www point to
-# 116.203.222.213; Traefik issues the Let's Encrypt cert automatically.
+# rollingcatsoftware.com — static brand site on the production host behind
+# Traefik, which issues the Let's Encrypt certificate automatically. Replaces
+# the legacy shared-hosting deploy (plan cancelled 2026-06).
 services:
   rollingcat-web:
     build:
