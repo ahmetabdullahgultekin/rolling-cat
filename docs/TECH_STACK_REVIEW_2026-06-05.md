@@ -18,8 +18,8 @@ This is a single-file static marketing/portfolio site with no build step by desi
 | **Icons / SVG** | Inline SVG throughout | No external CDN | KEEP |
 | **Analytics** | None — CSP pre-wired for future Plausible/Umami | — | KEEP (deferred correctly) |
 | **Build system** | None | N/A | KEEP |
-| **Deploy** | rsync via `deploy.sh` to Hostinger (manual, reliable) + GitHub Actions (best-effort) | SSH port 65002 | KEEP |
-| **Web server** | Apache (Hostinger shared hosting) | Hostinger | KEEP |
+| **Deploy** | Container build on the production host behind Traefik | CI workflow plus the manual fallback | KEEP |
+| **Web server** | nginx in the container, behind Traefik | Docker | KEEP |
 | **Security headers** | `.htaccess`: HSTS, X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, CSP, X-XSS-Protection | Apache `mod_headers` | KEEP (1 tweak — see §2) |
 
 **No third-party JavaScript libraries are loaded from any CDN.** The only external runtime dependency is Google Fonts. There is no jQuery, Bootstrap, React, or any other versioned library with a CVE surface.

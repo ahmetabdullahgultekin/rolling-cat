@@ -44,32 +44,26 @@ product statement. Supporting files:
 
 ## Deployment
 
-> [!IMPORTANT]
-> **Deploy from a host that can reach Hostinger.** The GitHub-hosted Actions
-> runner frequently **cannot** open the SSH/rsync connection to the Hostinger
-> box (`46.202.158.52:65002`) — runs hang or fail at the rsync step. The
-> reliable path is the **manual `./deploy.sh`** from a developer/ops host that
-> has the SSH key and network reach (e.g. the project server). Treat the
-> Actions workflow as a convenience that may not land.
+The site is deployed to the production web host as a static site.
 
-### Manual deploy (reliable)
+### Manual deploy (fallback)
+
+If the workflow cannot reach the server, run the same steps from a host with
+SSH access to the production server: pull the latest `master` and rebuild the
+container.
 
 ```bash
-./deploy.sh
+git pull origin master
+docker compose -f docker-compose.prod.yml up -d --build
 ```
-
-`deploy.sh` rsyncs the repo to
-`~/domains/rollingcatsoftware.com/public_html/` over SSH port 65002, with
-`--delete`, **excluding** `.git`, `.github`, `deploy.sh`, `.claude`, `docs/`,
-`CLAUDE.md`, `README.md`, `ROADMAP.md`, and `TODO.md` (planning/review docs
-never ship to the live host).
 
 ### Automatic deploy (best-effort)
 
-`.github/workflows/deploy.yml` runs on push to `master` and uses
-`burnett01/rsync-deployments` with the same excludes plus `.github`.
-Requires the `HOSTINGER_SSH_KEY` secret. **May not reach Hostinger** — see the
-note above; fall back to `./deploy.sh`.
+`.github/workflows/deploy-hetzner.yml` runs on push to `master`. It connects to
+the production server with the `VPS_HOST`, `VPS_USER` and `VPS_SSH_KEY`
+repository secrets, pulls the latest code and rebuilds the container behind
+Traefik. If the runner cannot reach the server, run the manual fallback above
+from a host with access.
 
 ### After every deploy
 
