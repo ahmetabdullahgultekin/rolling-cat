@@ -703,10 +703,16 @@
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 20px;
         }
-        /* Five cards: the first spans two columns so two- and three-column
-           grids both end on a full row. Same breakpoint as the one-column grid. */
+        /* Five cards. Two columns: the first card has a row to itself. Three
+           columns (from 1228 px): two equal cards above three. Up to 900 px the
+           one-column grid further down applies. */
         @media (min-width: 901px) {
             .project-wide { grid-column: span 2; }
+        }
+        @media (min-width: 1228px) {
+            .projects-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .project { grid-column: span 2; }
+            .project-wide, .project-wide + .project { grid-column: span 3; }
         }
         .project {
             padding: 32px 30px;
