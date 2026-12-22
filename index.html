@@ -703,6 +703,11 @@
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 20px;
         }
+        /* Five cards: the first spans two columns so two- and three-column
+           grids both end on a full row. Same breakpoint as the one-column grid. */
+        @media (min-width: 901px) {
+            .project-wide { grid-column: span 2; }
+        }
         .project {
             padding: 32px 30px;
             border-radius: var(--radius-lg);
@@ -733,7 +738,6 @@
 
         .project[data-color="emerald"]   { --stripe: linear-gradient(90deg, #10b981, #34d399); --tint: rgba(16,185,129,0.12); }
         .project[data-color="amber"]     { --stripe: linear-gradient(90deg, #f59e0b, #fbbf24); --tint: rgba(245,158,11,0.12); }
-        .project[data-color="rose"]      { --stripe: linear-gradient(90deg, #f43f5e, #fb7185); --tint: rgba(244,63,94,0.12); }
         .project[data-color="violet"]    { --stripe: linear-gradient(90deg, #8b5cf6, #a78bfa); --tint: rgba(139,92,246,0.12); }
         .project[data-color="teal"]      { --stripe: linear-gradient(90deg, #14b8a6, #2dd4bf); --tint: rgba(20,184,166,0.12); }
         .project[data-color="orange"]    { --stripe: linear-gradient(90deg, #f97316, #fb923c); --tint: rgba(249,115,22,0.12); }
@@ -1348,11 +1352,11 @@
 
     <div class="strip" role="group" aria-label="Stats">
         <div class="strip-item">
-            <span class="strip-num">6</span>
+            <span class="strip-num">5</span>
             <span class="strip-lbl"><span data-en>Projects</span><span data-tr>Proje</span></span>
         </div>
         <div class="strip-item">
-            <span class="strip-num">6</span>
+            <span class="strip-num">5</span>
             <span class="strip-lbl"><span data-en>In production</span><span data-tr>Üretimde</span></span>
         </div>
         <div class="strip-item">
@@ -1419,8 +1423,8 @@
                 <span data-en>Selected work</span><span data-tr>Seçilmiş işler</span>
             </span>
             <h2 class="section-heading">
-                <span data-en>Six projects.<br>One developer.</span>
-                <span data-tr>Altı proje.<br>Tek geliştirici.</span>
+                <span data-en>Five projects.<br>One developer.</span>
+                <span data-tr>Beş proje.<br>Tek geliştirici.</span>
             </h2>
             <p class="section-sub">
                 <span data-en>End-to-end solutions designed, built, and shipped solo &mdash; from backend APIs to mobile clients, from ML pipelines to self-hosted infrastructure.</span>
@@ -1431,7 +1435,7 @@
         <div class="projects-grid">
 
             <!-- FIVUCSAS -->
-            <article class="project reveal" data-color="violet" data-delay="1">
+            <article class="project project-wide reveal" data-color="violet" data-delay="1">
                 <div class="project-head">
                     <div class="project-icon" aria-hidden="true">&#x1F9EC;</div>
                     <div class="project-badges">
@@ -1538,39 +1542,6 @@
                 </div>
             </article>
 
-            <!-- Fahrieren -->
-            <article class="project reveal" data-color="rose" data-delay="4">
-                <div class="project-head">
-                    <div class="project-icon" aria-hidden="true">&#x1F697;</div>
-                    <div class="project-badges">
-                        <span class="status production"><span class="dot"></span> Production</span>
-                        <span class="feature-pill"><span data-en>Bilingual</span><span data-tr>İki dilli</span></span>
-                    </div>
-                </div>
-                <h3 class="project-name">Fahrieren</h3>
-                <div class="project-tag">// business &amp; product showcase</div>
-                <p class="project-desc">
-                    <span data-en>Product showcase website for a trader dealing in real estate, vehicles, construction materials, and agricultural products. Admin panel with Firebase backend and bilingual Turkish/English support.</span>
-                    <span data-tr>Emlak, araç, inşaat malzemeleri ve tarım ürünleri ticareti yapan bir işletme için ürün vitrinli Firebase altyapılı web sitesi. Yönetici paneli ve Türkçe/İngilizce iki dilli destek.</span>
-                </p>
-                <div class="tech-row">
-                    <span class="tech">TypeScript</span>
-                    <span class="tech">Vite</span>
-                    <span class="tech">Tailwind</span>
-                    <span class="tech">Firebase</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://fahrieren.com" target="_blank" rel="noopener" class="link-primary">
-                        <span data-en>Visit site</span><span data-tr>Siteye git</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="https://github.com/ahmetabdullahgultekin/fahrieren" target="_blank" rel="noopener" class="link-ghost">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Source
-                    </a>
-                </div>
-            </article>
-
             <!-- Share-Agent -->
             <article class="project reveal" data-color="teal" data-delay="2">
                 <div class="project-head">
@@ -1593,10 +1564,10 @@
                     <span class="tech">Redis</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/ahmetabdullahgultekin/Share-Agent" target="_blank" rel="noopener" class="link-ghost">
+                    <span class="link-muted" title="Private repository">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Source
-                    </a>
+                        <span data-en>Private repo</span><span data-tr>Özel depo</span>
+                    </span>
                 </div>
             </article>
 

@@ -21,7 +21,7 @@ dependency. The simplicity is the product statement.
   but the deployed output must stay plain static files.)
 - **Bilingual parity.** Every user-facing string ships an EN + TR pair via the
   inline `data-en` / `data-tr` toggle. Keep the counts balanced on every
-  content PR (currently 103 / 103 — check with
+  content PR (currently 101 / 101 — check with
   `grep -o data-en index.html | wc -l` vs `data-tr`).
 - **Reversible changes.** This is the brand's front door. Prefer one-line,
   easily-revertible edits; browser-verify before merging.
