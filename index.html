@@ -703,16 +703,17 @@
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 20px;
         }
-        /* Five cards. Two columns: the first card has a row to itself. Three
-           columns (from 1228 px): two equal cards above three. Up to 900 px the
-           one-column grid further down applies. */
-        @media (min-width: 901px) {
-            .project-wide { grid-column: span 2; }
+        /* Five cards. From 901 px the first two share a row as equal halves. Up to
+           1227 px: two columns, the last card has a row to itself. From 1228 px:
+           the other three sit in one row. Up to 900 px the one-column grid
+           further down applies. */
+        @media (min-width: 901px) and (max-width: 1227px) {
+            .project:last-child { grid-column: span 2; }
         }
         @media (min-width: 1228px) {
             .projects-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
             .project { grid-column: span 2; }
-            .project-wide, .project-wide + .project { grid-column: span 3; }
+            .project:nth-child(-n+2) { grid-column: span 3; }
         }
         .project {
             padding: 32px 30px;
@@ -1441,7 +1442,7 @@
         <div class="projects-grid">
 
             <!-- FIVUCSAS -->
-            <article class="project project-wide reveal" data-color="violet" data-delay="1">
+            <article class="project reveal" data-color="violet" data-delay="1">
                 <div class="project-head">
                     <div class="project-icon" aria-hidden="true">&#x1F9EC;</div>
                     <div class="project-badges">
