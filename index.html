@@ -8,7 +8,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RollingCat Software — Solo-built software for the web, mobile, and AI</title>
-    <meta name="description" content="Solo full-stack developer in Istanbul. Biometric authentication, semantic search, school scheduling, and more — built, deployed, and self-hosted end-to-end.">
+    <meta name="description" content="Solo full-stack developer in Istanbul. Biometric authentication, school scheduling, and more — built, deployed, and self-hosted end-to-end.">
     <meta name="keywords" content="RollingCat Software, Ahmet Abdullah Gultekin, full-stack developer, Istanbul, web development, mobile development, AI, biometric authentication, Spring Boot, Kotlin, Docker, self-hosted">
     <meta name="author" content="Ahmet Abdullah Gultekin">
     <meta name="theme-color" content="#0b0b10">
@@ -21,7 +21,7 @@
 
     <!-- OG / Twitter -->
     <meta property="og:title" content="RollingCat Software — Solo-built software">
-    <meta property="og:description" content="Biometric authentication, semantic search, school scheduling, and more. Designed, built, and self-hosted end-to-end by a solo developer in Istanbul.">
+    <meta property="og:description" content="Biometric authentication, school scheduling, and more. Designed, built, and self-hosted end-to-end by a solo developer in Istanbul.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://rollingcatsoftware.com">
     <meta property="og:site_name" content="RollingCat Software">
@@ -144,7 +144,7 @@
       "@type": "ProfilePage",
       "mainEntity": {"@type": "Person", "name": "Ahmet Abdullah Gültekin", "url": "https://rollingcatsoftware.com/"},
       "inLanguage": ["en", "tr"],
-      "dateModified": "2026-06-05"
+      "dateModified": "2026-12-22"
     }
     </script>
 
@@ -703,6 +703,18 @@
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
             gap: 20px;
         }
+        /* Five cards. From 901 px the first two share a row as equal halves. Up to
+           1227 px: two columns, the last card has a row to itself. From 1228 px:
+           the other three sit in one row. Up to 900 px the one-column grid
+           further down applies. */
+        @media (min-width: 901px) and (max-width: 1227px) {
+            .project:last-child { grid-column: span 2; }
+        }
+        @media (min-width: 1228px) {
+            .projects-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .project { grid-column: span 2; }
+            .project:nth-child(-n+2) { grid-column: span 3; }
+        }
         .project {
             padding: 32px 30px;
             border-radius: var(--radius-lg);
@@ -731,11 +743,8 @@
         }
         .project:hover::before { opacity: 1; height: 3px; }
 
-        .project[data-color="indigo"]    { --stripe: linear-gradient(90deg, #6366f1, #818cf8); --tint: rgba(99,102,241,0.12); }
         .project[data-color="emerald"]   { --stripe: linear-gradient(90deg, #10b981, #34d399); --tint: rgba(16,185,129,0.12); }
         .project[data-color="amber"]     { --stripe: linear-gradient(90deg, #f59e0b, #fbbf24); --tint: rgba(245,158,11,0.12); }
-        .project[data-color="rose"]      { --stripe: linear-gradient(90deg, #f43f5e, #fb7185); --tint: rgba(244,63,94,0.12); }
-        .project[data-color="sky"]       { --stripe: linear-gradient(90deg, #0ea5e9, #38bdf8); --tint: rgba(14,165,233,0.12); }
         .project[data-color="violet"]    { --stripe: linear-gradient(90deg, #8b5cf6, #a78bfa); --tint: rgba(139,92,246,0.12); }
         .project[data-color="teal"]      { --stripe: linear-gradient(90deg, #14b8a6, #2dd4bf); --tint: rgba(20,184,166,0.12); }
         .project[data-color="orange"]    { --stripe: linear-gradient(90deg, #f97316, #fb923c); --tint: rgba(249,115,22,0.12); }
@@ -779,10 +788,6 @@
         .status .dot { width: 5px; height: 5px; border-radius: 50%; }
         .status.production { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
         .status.production .dot { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-        .status.beta { background: rgba(234,179,8,0.12); color: #facc15; border: 1px solid rgba(234,179,8,0.25); }
-        .status.beta .dot { background: #facc15; }
-        .status.development { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
-        .status.development .dot { background: #60a5fa; }
 
         .feature-pill {
             padding: 4px 10px;
@@ -1354,11 +1359,11 @@
 
     <div class="strip" role="group" aria-label="Stats">
         <div class="strip-item">
-            <span class="strip-num">9</span>
+            <span class="strip-num">5</span>
             <span class="strip-lbl"><span data-en>Projects</span><span data-tr>Proje</span></span>
         </div>
         <div class="strip-item">
-            <span class="strip-num">7</span>
+            <span class="strip-num">5</span>
             <span class="strip-lbl"><span data-en>In production</span><span data-tr>Üretimde</span></span>
         </div>
         <div class="strip-item">
@@ -1425,8 +1430,8 @@
                 <span data-en>Selected work</span><span data-tr>Seçilmiş işler</span>
             </span>
             <h2 class="section-heading">
-                <span data-en>Nine projects.<br>One developer.</span>
-                <span data-tr>Dokuz proje.<br>Tek geliştirici.</span>
+                <span data-en>Five projects.<br>One developer.</span>
+                <span data-tr>Beş proje.<br>Tek geliştirici.</span>
             </h2>
             <p class="section-sub">
                 <span data-en>End-to-end solutions designed, built, and shipped solo &mdash; from backend APIs to mobile clients, from ML pipelines to self-hosted infrastructure.</span>
@@ -1544,101 +1549,6 @@
                 </div>
             </article>
 
-            <!-- Mizan -->
-            <article class="project reveal" data-color="amber" data-delay="3">
-                <div class="project-head">
-                    <div class="project-icon" aria-hidden="true">&#x1F4D6;</div>
-                    <div class="project-badges">
-                        <span class="status production"><span class="dot"></span> Production</span>
-                        <span class="feature-pill"><span data-en>Semantic search</span><span data-tr>Semantik arama</span></span>
-                    </div>
-                </div>
-                <h3 class="project-name">Mizan</h3>
-                <div class="project-tag">// quranic text analysis</div>
-                <p class="project-desc">
-                    <span data-en>Semantic search engine across Quran, Tafsir, and Hadith collections. Hybrid BM25 + vector retrieval with pgvector, Arabic morphological analysis using ISRI stemmer, and cross-language query support.</span>
-                    <span data-tr>Kur'an, Tefsir ve Hadis koleksiyonları üzerinde semantik arama motoru. pgvector ile hibrit BM25 + vektör arama, ISRI stemmer ile Arapça morfolojik analiz ve diller arası sorgu desteği sunar.</span>
-                </p>
-                <div class="tech-row">
-                    <span class="tech">FastAPI</span>
-                    <span class="tech">Next.js</span>
-                    <span class="tech">PostgreSQL</span>
-                    <span class="tech">pgvector</span>
-                    <span class="tech">ISRI Stemmer</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/ahmetabdullahgultekin/Mizan" target="_blank" rel="noopener" class="link-ghost">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Source
-                    </a>
-                </div>
-            </article>
-
-            <!-- Fahrieren -->
-            <article class="project reveal" data-color="rose" data-delay="4">
-                <div class="project-head">
-                    <div class="project-icon" aria-hidden="true">&#x1F697;</div>
-                    <div class="project-badges">
-                        <span class="status production"><span class="dot"></span> Production</span>
-                        <span class="feature-pill"><span data-en>Bilingual</span><span data-tr>İki dilli</span></span>
-                    </div>
-                </div>
-                <h3 class="project-name">Fahrieren</h3>
-                <div class="project-tag">// business &amp; product showcase</div>
-                <p class="project-desc">
-                    <span data-en>Product showcase website for a trader dealing in real estate, vehicles, construction materials, and agricultural products. Admin panel with Firebase backend and bilingual Turkish/English support.</span>
-                    <span data-tr>Emlak, araç, inşaat malzemeleri ve tarım ürünleri ticareti yapan bir işletme için ürün vitrinli Firebase altyapılı web sitesi. Yönetici paneli ve Türkçe/İngilizce iki dilli destek.</span>
-                </p>
-                <div class="tech-row">
-                    <span class="tech">TypeScript</span>
-                    <span class="tech">Vite</span>
-                    <span class="tech">Tailwind</span>
-                    <span class="tech">Firebase</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://fahrieren.com" target="_blank" rel="noopener" class="link-primary">
-                        <span data-en>Visit site</span><span data-tr>Siteye git</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="https://github.com/ahmetabdullahgultekin/fahrieren" target="_blank" rel="noopener" class="link-ghost">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Source
-                    </a>
-                </div>
-            </article>
-
-            <!-- Muhabbet -->
-            <article class="project reveal" data-color="indigo" data-delay="1">
-                <div class="project-head">
-                    <div class="project-icon" aria-hidden="true">&#x1F4AC;</div>
-                    <div class="project-badges">
-                        <span class="status beta"><span class="dot"></span> Beta</span>
-                        <span class="feature-pill"><span data-en>Cross-platform</span><span data-tr>Çok platform</span></span>
-                    </div>
-                </div>
-                <h3 class="project-name">Muhabbet</h3>
-                <div class="project-tag">// turkish messaging platform</div>
-                <p class="project-desc">
-                    <span data-en>Privacy-first Turkish messaging app built with Compose Multiplatform. Real-time messaging via WebSocket, cross-platform support (Android, iOS, Desktop), and KVKK-aware architecture.</span>
-                    <span data-tr>Compose Multiplatform ile geliştirilmiş gizlilik öncelikli Türkçe mesajlaşma uygulaması. WebSocket ile gerçek zamanlı mesajlaşma, çok platformlu destek (Android, iOS, Masaüstü) ve KVKK uyumlu mimari.</span>
-                </p>
-                <div class="tech-row">
-                    <span class="tech">Kotlin</span>
-                    <span class="tech">Spring Boot</span>
-                    <span class="tech">Compose MP</span>
-                    <span class="tech">WebSocket</span>
-                </div>
-                <div class="project-links">
-                    <span class="link-muted">
-                        <span data-en>Coming soon</span><span data-tr>Çok yakında</span>
-                    </span>
-                    <a href="https://github.com/ahmetabdullahgultekin/Muhabbet" target="_blank" rel="noopener" class="link-ghost">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Source
-                    </a>
-                </div>
-            </article>
-
             <!-- Share-Agent -->
             <article class="project reveal" data-color="teal" data-delay="2">
                 <div class="project-head">
@@ -1661,10 +1571,10 @@
                     <span class="tech">Redis</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/ahmetabdullahgultekin/Share-Agent" target="_blank" rel="noopener" class="link-ghost">
+                    <span class="link-muted" title="Private repository">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Source
-                    </a>
+                        <span data-en>Private repo</span><span data-tr>Özel depo</span>
+                    </span>
                 </div>
             </article>
 
@@ -1693,34 +1603,6 @@
                     <a href="https://geleceginadanasi.com.tr" target="_blank" rel="noopener" class="link-primary">
                         <span data-en>Visit site</span><span data-tr>Siteye git</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                </div>
-            </article>
-
-            <!-- TrainVoc -->
-            <article class="project reveal" data-color="sky" data-delay="4">
-                <div class="project-head">
-                    <div class="project-icon" aria-hidden="true">&#x1F4DA;</div>
-                    <div class="project-badges">
-                        <span class="status development"><span class="dot"></span> Development</span>
-                        <span class="feature-pill"><span data-en>Cross-platform</span><span data-tr>Çok platform</span></span>
-                    </div>
-                </div>
-                <h3 class="project-name">TrainVoc</h3>
-                <div class="project-tag">// vocabulary training app</div>
-                <p class="project-desc">
-                    <span data-en>Vocabulary training application with backend API, mobile app, and web interface. Helps users learn and practice new words effectively through spaced repetition.</span>
-                    <span data-tr>Backend API, mobil uygulama ve web arayüzü ile kelime eğitim uygulaması. Aralıklı tekrar ile kullanıcıların yeni kelimeleri etkili bir şekilde öğrenmesine yardımcı olur.</span>
-                </p>
-                <div class="tech-row">
-                    <span class="tech">TypeScript</span>
-                    <span class="tech">React</span>
-                    <span class="tech">Vite</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/ahmetabdullahgultekin/Trainvoc" target="_blank" rel="noopener" class="link-ghost">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        Source
                     </a>
                 </div>
             </article>
@@ -1962,15 +1844,6 @@
                     <span data-tr>Her depo artık GitHub Actions üzerinde çalışan bir CI/CD pipeline ile yayınlanıyor; Android + iOS mobil derlemeleri dahil.</span>
                 </p>
                 <span class="tl-tag">DevOps</span>
-            </div>
-            <div class="tl-item reveal" data-delay="5">
-                <div class="tl-date"><span data-en>February 2026</span><span data-tr>Şubat 2026</span></div>
-                <h3 class="tl-title"><span data-en>Mizan semantic search upgrade</span><span data-tr>Mizan semantik arama yükseltmesi</span></h3>
-                <p class="tl-body">
-                    <span data-en>Hybrid BM25 + ISRI stemmer search with translation embeddings now powers Mizan's Quranic text analysis engine.</span>
-                    <span data-tr>Hibrit BM25 + ISRI stemmer arama ve çeviri gömmeler artık Mizan'ın Kur'an metin analiz motorunu güçlendiriyor.</span>
-                </p>
-                <span class="tl-tag">AI/ML</span>
             </div>
         </div>
     </div>
